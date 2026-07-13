@@ -1,553 +1,128 @@
-# 🏥 ClinicOps
+# Clinic Management System
 
-A **Java Console-Based Clinic Management System** that digitizes the daily operations of a small clinic named **TownClinic**. The application replaces paper-based records with a structured system for managing **Doctors**, **Patients**, **Appointments**, **Audit Logs**, and **Bulk Data Import**.
-
-The project is designed as a **learning-oriented application** to demonstrate **Core Java**, **Object-Oriented Programming**, **Collections Framework**, **Java Streams**, **Exception Handling**, **File Handling**, **Logging**, and **Software Design Principles** through incremental real-world use cases.
+A console-based **Clinic Management System** built with Core Java, designed to manage clinic operations including doctor management, patient registration, and appointment booking.
 
 ---
 
-# 📖 Project Scope
+## 🏥 Overview
 
-ClinicOps is a console-based application that helps manage the lifecycle of a patient visit—from doctor registration to appointment booking and audit logging.
+This project simulates the day-to-day operations of a clinic through a role-based console application. It supports two roles:
 
-The application supports two primary user roles:
-
-- 👨‍⚕️ Clinic Administrator
-- 👩‍💼 Front Desk Executive
-
-The project gradually evolves from a simple console menu into a modular, enterprise-style Java application.
+- **Clinic Admin** — manages doctors and bulk data imports
+- **Front Desk Executive** — handles patient registrations and appointment bookings
 
 ---
 
-# ✨ Features
+## ✨ Features
 
-## Clinic Administrator
+### Admin Panel
+- Doctor registration (manual entry)
+- Bulk doctor import via CSV
+- View all registered doctors
 
-- Register Doctors
-- Bulk Import Doctors from CSV
-- View Registered Doctors
-- View Audit Logs
-- Logout
+### Front Desk Panel
+- Patient registration with mobile number validation
+- Duplicate patient prevention
+- Appointment booking with specialization and shift filtering
+- View all registered patients
 
----
-
-## Front Desk Executive
-
-- Register Patients
-- Prevent Duplicate Patient Registration
-- View Patients
-- Book Appointments
-- Book Appointments based on Specialization
-- Shift-aware Appointment Booking
-- Logout
+### Logging
+- Functional audit logging for business events
+- Error and security logging
+- Log4j2 integration for professional logging
 
 ---
 
-## Logging
+## 🛠️ Tech Stack
 
-- Audit Logging
-- Functional Logging
-- Error Logging
-- Security Logging
-- Log4j Integration
-
----
-
-# 🛠 Technologies Used
-
-- Java 17+
-- Object-Oriented Programming
-- Java Collections Framework
-- Java Stream API
-- File Handling
-- OpenCSV (Optional)
-- Regular Expressions
-- Log4j2
-- IntelliJ IDEA
-- Git
-- GitHub
+| Technology | Purpose |
+|---|---|
+| Java 17+ | Core language |
+| OOP | Application design |
+| Java Collections | Data storage (ArrayList, List) |
+| Java Stream API | Doctor/patient filtering |
+| File I/O | CSV bulk import |
+| OpenCSV | CSV parsing library |
+| Regex | Mobile number validation |
+| Log4j2 | Professional logging |
+| Git + GitHub | Version control |
 
 ---
 
-# 📂 Project Structure
+## 📁 Project Structure
 
 ```
-ClinicOps
-│
-├── src
-│
-├── model
-│     ├── Doctor.java
-│     ├── Patient.java
-│     ├── Appointment.java
-│     ├── Shift.java
-│     └── Specialization.java
-│
-├── menu
-│     ├── AdminMenu.java
-│     └── FrontDeskMenu.java
-│
-├── util
-│     ├── ScannerHelper.java
-│     ├── FileHandler.java
-│     └── AuditLogger.java
-│
-├── resources
-│     └── log4j2.xml
-│
-├── ClinicApp.java
-│
-├── README.md
-└── doctors.csv
+clinic-management-system/
+└── ClinicOpsApp/
+    └── src/
+        └── com/bridgelabz/clinicops/
+            ├── ClinicApp.java          # Entry point
+            ├── menu/
+            │   ├── AdminMenu.java      # Admin role menu
+            │   └── FrontDeskMenu.java  # Front desk role menu
+            ├── model/
+            │   ├── Doctor.java         # Doctor entity
+            │   ├── Patient.java        # Patient entity
+            │   ├── Appointment.java    # Appointment entity
+            │   ├── Shift.java          # Shift enum (MORNING/EVENING/BOTH)
+            │   └── Specialization.java # Specialization enum
+            └── util/
+                ├── ScannerHelper.java  # Input utilities
+                ├── FileHandler.java    # CSV file processing
+                └── AuditLogger.java    # Logging utility
 ```
 
 ---
 
-# 📚 User Stories
+## 🚀 Getting Started
 
-## User Story 1
+### Prerequisites
+- Java 17 or higher
+- IntelliJ IDEA / Eclipse
+- Maven (for dependency management)
 
-### Clinic Administrator
-
-- Register Doctors
-- Bulk Import Doctors
-- View Audit Logs
-- Persistent Doctor Records
-
----
-
-## User Story 2
-
-### Bulk Doctor Import
-
-- Import CSV Files
-- Validate Doctor Data
-- Prevent Duplicate Doctors
-
----
-
-## User Story 3
-
-### Patient Registration
-
-- Register Patients
-- Mobile Number Validation
-- Auto-generated Patient ID
-
----
-
-## User Story 4
-
-### Appointment Booking
-
-- Book Appointment
-- Book Based on Doctor Availability
-- Book Based on Specialization
-- Shift-aware Appointment Booking
-
----
-
-## User Story 5
-
-### Audit Logging
-
-- Functional Logging
-- Error Logging
-- Security Logging
-- Log4j Migration
-
----
-
-# 🚀 Use Cases
-
-## ✅ UC1 – Console-Based Menu
-
-### Features
-
-- Role Selection
-- Admin Menu
-- Front Desk Menu
-- Logout
-
-### Concepts
-
-- Switch Case
-- Modularization
-- State Management
-- Scanner Handling
-
----
-
-## ✅ UC2 – Doctor Registration
-
-### Features
-
-- Register Doctors
-- View Doctors
-
-### Concepts
-
-- Static Variables
-- Input Validation
-- Method Extraction
-
----
-
-## ✅ UC3 – Doctor Object Model
-
-### Features
-
-- Doctor Class
-- Auto-generated Doctor ID
-- ArrayList Storage
-
-### Concepts
-
-- Encapsulation
-- Constructors
-- toString()
-- ArrayList
-
----
-
-## ✅ UC4 – Enums
-
-### Features
-
-- Shift Enum
-- Specialization Enum
-
-### Concepts
-
-- Enum
-- Generics
-- values()
-
----
-
-## ✅ UC5 – Bulk CSV Import
-
-### Features
-
-- Import Doctors
-- CSV Parsing
-
-### Concepts
-
-- BufferedReader
-- FileReader
-- split()
-- Try-with-Resources
-
----
-
-## ✅ UC6 – OpenCSV Integration
-
-### Features
-
-- CSV Library
-- Duplicate Detection
-- Record Validation
-
-### Concepts
-
-- OpenCSV
-- File Parsing
-
----
-
-## ✅ UC7 – Patient Registration
-
-### Features
-
-- Register Patients
-- Auto-generated Patient ID
-- Mobile Validation
-
-### Concepts
-
-- Regex
-- ArrayList
-- Object Creation
-
----
-
-## ✅ UC8 – Prevent Duplicate Patient Registration
-
-### Features
-
-- Search by Mobile Number
-- Duplicate Detection
-
-### Concepts
-
-- Linear Search
-- Getters
-- Encapsulation
-
----
-
-## ✅ UC9 – Appointment Booking
-
-### Features
-
-- Appointment Creation
-- Random Doctor Allocation
-- Slot Blocking
-
-### Concepts
-
-- Object Composition
-- Random Class
-- ArrayList
-
----
-
-## ✅ UC10 – Specialization-based Appointment Booking
-
-### Features
-
-- Filter Doctors
-- Stream API
-- Specialization Matching
-
-### Concepts
-
-- Stream API
-- filter()
-- anyMatch()
-- findFirst()
-
----
-
-## ✅ UC11 – Shift-aware Appointment Booking
-
-### Features
-
-- Morning Shift
-- Evening Shift
-- Both Shift
-
-### Concepts
-
-- Predicate Chaining
-- Stream Filters
-- Business Rules
-
----
-
-## ✅ UC12 – Audit Logging Infrastructure
-
-### Features
-
-- Audit Logger
-- Timestamp Logging
-
-### Concepts
-
-- LocalDateTime
-- ArrayList
-- Utility Classes
-
----
-
-## ✅ UC13 – Functional Logging
-
-### Features
-
-- Business Event Logging
-- Appointment Logging
-- Doctor Registration Logging
-
-### Concepts
-
-- Event-driven Programming
-
----
-
-## ✅ UC14 – Error & Security Logging
-
-### Features
-
-- Invalid Mobile Tracking
-- CSV Failure Logging
-- Security Alerts
-
-### Concepts
-
-- Exception Handling
-- Defensive Programming
-
----
-
-## ✅ UC15 – Log4j Migration
-
-### Features
-
-- Professional Logging
-- Console Logs
-- File Logs
-
-### Concepts
-
-- Log4j2
-- Dependency Management
-- Refactoring
-
----
-
-# 📖 Concepts Covered
-
-## Core Java
-
-- Classes
-- Objects
-- Constructors
-- Packages
-- Access Modifiers
-- Enums
-- Utility Classes
-
----
-
-## Object-Oriented Programming
-
-- Encapsulation
-- Composition
-- Abstraction
-- Constructor
-- toString()
-
----
-
-## Java Collections
-
-- ArrayList
-- List
-- Stream API
-
----
-
-## Java Streams
-
-- stream()
-- filter()
-- anyMatch()
-- findFirst()
-- collect()
-
----
-
-## File Handling
-
-- FileReader
-- BufferedReader
-- CSV Parsing
-- Try-with-Resources
-
----
-
-## Exception Handling
-
-- try
-- catch
-- finally
-- throw
-- throws
-
----
-
-## Logging
-
-- Audit Logging
-- Functional Logging
-- Security Logging
-- Error Logging
-- Log4j2
-
----
-
-## Regular Expressions
-
-- Indian Mobile Number Validation
-- Input Validation
-
----
-
-## Design Principles
-
-- Single Responsibility Principle
-- Separation of Concerns
-- Modular Programming
-- Defensive Programming
-- Event-driven Design
-
----
-
-# ▶️ How to Run
-
-## Clone Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/BL-Anbu/ClinicOps.git
+git clone https://github.com/BL-Sriram/clinic-management-system.git
+cd clinic-management-system
 ```
 
----
+### Run the Application
 
-## Open Project
-
-Open using:
-
-- IntelliJ IDEA
-- Eclipse
-
----
-
-## Compile
+Open the project in IntelliJ IDEA and run `ClinicApp.java`, or compile manually:
 
 ```bash
 javac ClinicApp.java
-```
-
----
-
-## Run
-
-```bash
 java ClinicApp
 ```
 
 ---
 
-# 📸 Sample Console Flow
+## 💻 Sample Console Output
 
 ```
-=========== TownClinic ===========
+******* Welcome to TownClinic *******
+
+-----******* MAIN MENU *******-----
 1. Clinic Admin
 2. Front Desk Executive
 3. Exit
 
-Enter Choice :
+Enter your choice:
 ```
-
----
 
 ```
 ----- CLINIC ADMIN MENU -----
-
 1. Doctor Data Entry
 2. Bulk Data Entry
-3. View Audit Logs
-4. Display Doctors
-5. Logout
+3. Display Doctors
+4. Logout
 ```
 
----
-
 ```
------ FRONT DESK MENU -----
-
-1. Register Patient
+----- FRONT DESK EXECUTIVE MENU -----
+1. Patient Registration
 2. Book Appointment
 3. View Patients
 4. Logout
@@ -555,87 +130,82 @@ Enter Choice :
 
 ---
 
-# 🎯 Learning Outcomes
+## 📋 Use Cases Implemented
 
-By completing this project, you will learn:
+| UC | Description |
+|---|---|
+| UC1 | Console-based role selection menu |
+| UC2 | Manual doctor data entry |
+| UC3 | Refactored doctor management with OOP |
+| UC4 | Enums for specialization and shift |
+| UC5 | Bulk doctor import from CSV |
+| UC6 | OpenCSV library integration |
+| UC7 | Patient registration with auto-ID |
+| UC8 | Prevent duplicate patient registration |
+| UC9 | Appointment booking with slot allocation |
+| UC10 | Specialization-based appointment filtering |
+| UC11 | Shift-aware appointment booking |
+| UC12 | Audit logging infrastructure |
+| UC13 | Functional audit logging |
+| UC14 | Error and security logging |
+| UC15 | Log4j2 migration |
 
-- Core Java
-- OOP
-- Java Collections
-- Stream API
-- File Handling
-- Logging Frameworks
-- Regex Validation
+---
+
+## 📚 Concepts Covered
+
+- Object-Oriented Programming (Encapsulation, Composition, Abstraction)
+- Java Collections Framework (ArrayList, List)
+- Java Stream API (`filter`, `anyMatch`, `findFirst`)
+- File Handling (BufferedReader, FileReader, Try-with-Resources)
+- Regular Expressions (Indian mobile number validation)
 - Exception Handling
-- Modular Design
-- Console Application Development
-- Real-world Business Logic Implementation
+- Logging Frameworks (Log4j2)
+- Modular Design & Single Responsibility Principle
+- Enum usage for fixed domain values
+- Generics
 
 ---
 
-# 🚀 Future Enhancements
+## 🔮 Future Enhancements
 
-- MySQL Database Integration
-- Spring Boot REST APIs
-- Spring Data JPA
-- Spring Security
-- JWT Authentication
-- Hibernate ORM
-- Kafka Notifications
-- Docker Support
-- Appointment Cancellation
-- Doctor Availability Calendar
-- SMS & Email Notifications
-- Patient Medical History
-- Billing Module
-- Dashboard UI (React/Angular)
-- Microservices Architecture
+- [ ] MySQL / PostgreSQL database integration
+- [ ] Spring Boot REST APIs
+- [ ] JWT Authentication & Spring Security
+- [ ] Appointment cancellation and rescheduling
+- [ ] Doctor availability calendar
+- [ ] Email / SMS notifications
+- [ ] Patient medical history tracking
+- [ ] Dashboard UI (React / Angular)
+- [ ] Docker containerization
+- [ ] Microservices architecture
 
 ---
 
-# 🤝 Contributing
+## 🤝 Contributing
 
 Contributions are welcome!
 
 1. Fork the repository
-2. Create a feature branch
-
-```bash
-git checkout -b feature/new-feature
-```
-
-3. Commit your changes
-
-```bash
-git commit -m "Added new feature"
-```
-
-4. Push the branch
-
-```bash
-git push origin feature/new-feature
-```
-
-5. Open a Pull Request
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: add your feature"`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request to `dev`
 
 ---
 
-# 👨‍💻 Author
+## 👤 Author
 
-**Anbarasu A**
-
-- Java Full Stack Developer
-- Spring Boot Developer
-- GitHub: https://github.com/BL-Anbu
+**Sriram J**
+- Java Developer
+- GitHub: [@BL-Sriram](https://github.com/BL-Sriram)
 
 ---
 
-# ⭐ Support
+## ⭐ Support
 
-If you found this project useful, don't forget to ⭐ **Star** this repository.
+If you found this project helpful, please give it a ⭐ on GitHub!
 
 ---
 
-# 📄 License
-
-This project is developed for **educational and learning purposes**.
+*This project is developed for educational and learning purposes.*
